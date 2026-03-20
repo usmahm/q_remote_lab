@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editor
+.vscode/
+.idea/
+*.suo
+*.sw?
+
+# Environment files (never commit secrets)
+.env
+.env.*
+!.env.example
+
+Q_libraries/

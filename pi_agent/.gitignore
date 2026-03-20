@@ -1,0 +1,19 @@
+# Virtual environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Environment / config with secrets
+.env
+.env.*
+!.env.example
+
+# Test artifacts
+.pytest_cache/
+.coverage
+
+# Build / dist
+dist/
+*.egg-info/

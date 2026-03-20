@@ -1,0 +1,4 @@
+websockets>=12.0
+opencv-python>=4.9.0
+numpy>=1.26.0
+# quanser-sdk  # Install separately on Raspberry Pi from Quanser's package source
