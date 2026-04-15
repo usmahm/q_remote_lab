@@ -1,2 +1,17 @@
+server/.venv/bin/uvicorn server.main:app --reload --port 8000
+
+uvicorn main:app --reload --port 8000
+
+
+cd /Users/ahmad/Desktop/School/Ace/project/q_remote_lab/pi_agent && .venv/bin/pip install -r requirements.txt -q 2
+
 - protocol md
    - the experiment data is built for a single experiment, or is it not?
+
+
+cd server
+source .venv/bin/activate
+uvicorn server.main:app --reload --port 8000
+
+in get_current_user, do I really want to be hitting the db everytime a user sends a request.
+no refresh token currently in the auth flow, add it

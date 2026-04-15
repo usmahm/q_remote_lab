@@ -1,4 +1,10 @@
 websockets>=12.0
 opencv-python>=4.9.0
 numpy>=1.26.0
-# quanser-sdk  # Install separately on Raspberry Pi from Quanser's package source
+python-dotenv>=1.0.0
+
+# Installed separately on Raspberry Pi from Quanser's package source:
+#   quanser-sdk  (provides quanser.hardware.HIL)
+#
+# Q_libraries/python/ is added to sys.path by pi_agent/config.py at startup,
+# making pal.* and hal.* importable without a pip install.
