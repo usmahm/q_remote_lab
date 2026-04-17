@@ -11,7 +11,7 @@ import importlib
 import logging
 import pkgutil
 
-from pi_agent.experiments.base import ExperimentPlugin
+from experiments.base import ExperimentPlugin
 
 logger = logging.getLogger(__name__)
 

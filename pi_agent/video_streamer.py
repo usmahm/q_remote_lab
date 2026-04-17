@@ -21,7 +21,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 
 import cv2
 
-import pi_agent.config as cfg
+import config as cfg
 
 logger = logging.getLogger(__name__)
 
@@ -39,10 +39,10 @@ def _capture_loop(device_index: int) -> None:
     while cap.isOpened():
         ret, frame = cap.read()
         if ret:
-            ok, buf = cv2.imencode(".jpg", frame, [cv2.IMWRITE_JPEG_QUALITY, 70])
-            if ok:
+            success, encoded_img = cv2.imencode(".jpg", frame, [cv2.IMWRITE_JPEG_QUALITY, 70])
+            if success:
                 with _lock:
-                    _latest_frame = buf.tobytes()
+                    _latest_frame = encoded_img.tobytes()
     cap.release()
     logger.warning("Video capture ended for /dev/video%d", device_index)
 

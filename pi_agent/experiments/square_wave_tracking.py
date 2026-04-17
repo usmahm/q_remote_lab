@@ -11,9 +11,9 @@ import math
 import time
 from typing import AsyncGenerator
 
-import pi_agent.config  # noqa: F401 — ensures sys.path is patched before any pal import
-from pi_agent.experiments.base import ExperimentPlugin
-from pi_agent.hardware.qube_servo3 import QubeServo3Driver
+import config  # noqa: F401 — ensures sys.path is patched before any pal import
+from experiments.base import ExperimentPlugin
+from hardware.qube_servo3 import QubeServo3Driver
 
 _RAD_TO_DEG = 180.0 / math.pi
 

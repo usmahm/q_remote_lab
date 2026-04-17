@@ -21,9 +21,9 @@ import time
 
 import websockets
 
-import pi_agent.config as config   # side-effect: patches sys.path for pal imports
-from pi_agent.experiments import get_registry
-from pi_agent.hardware import get_driver
+import config   # side-effect: patches sys.path for pal imports
+from experiments import get_registry
+from hardware import get_driver
 
 logger = logging.getLogger(__name__)
 

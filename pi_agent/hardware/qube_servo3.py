@@ -11,9 +11,9 @@ patches sys.path to include Q_libraries/python/.
 import asyncio
 
 # config import must come before pal so sys.path is patched first
-import pi_agent.config  # noqa: F401
+import config  # noqa: F401
 
-from pi_agent.hardware.base import HardwareDriver
+from hardware.base import HardwareDriver
 from pal.products.qube import QubeServo3 as _QubeServo3
 
 
