@@ -3,9 +3,13 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from api.rest import router as rest_router
+from api.ws_client import router as ws_client_router
+from api.ws_node import router as ws_node_router
 from auth.router import router as auth_router
 from config import settings
 from db.database import Base, engine
+from proxy.video_proxy import router as video_router
 
 
 @asynccontextmanager
@@ -28,6 +32,10 @@ app.add_middleware(
 )
 
 app.include_router(auth_router)
+app.include_router(ws_node_router)
+app.include_router(ws_client_router)
+app.include_router(rest_router)
+app.include_router(video_router)
 
 
 @app.get("/api/health")
