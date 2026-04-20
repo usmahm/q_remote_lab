@@ -3,7 +3,7 @@ import json
 import logging
 import time
 
-from fastapi import APIRouter, Request, WebSocket, WebSocketDisconnect
+from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 
 from core import registry, session_manager
 
@@ -12,7 +12,7 @@ logger = logging.getLogger(__name__)
 
 
 @router.websocket("/ws/node/{node_id}")
-async def node_ws_endpoint(websocket: WebSocket, node_id: str, request: Request):
+async def node_ws_endpoint(websocket: WebSocket, node_id: str):
     await websocket.accept()
 
     # Wait up to 10s for the registration handshake
@@ -27,7 +27,7 @@ async def node_ws_endpoint(websocket: WebSocket, node_id: str, request: Request)
         await websocket.close(code=4000, reason="Expected node_register")
         return
 
-    ip_address = request.client.host
+    ip_address = websocket.client.host
     registry.register(
         node_id=node_id,
         hardware_type=msg["hardware_type"],
