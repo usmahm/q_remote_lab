@@ -1,37 +1,38 @@
-import type { ClientMessage, ServerMessage } from '../types/messages';
-import { useLabStore } from '../store/labStore';
+import type { ClientMessage, ServerMessage } from "../types/messages";
+import { useLabStore } from "../store/labStore";
 
 let ws: WebSocket | null = null;
 
 export function connect(nodeId: string, token: string): void {
   disconnect();
-  const proto = location.protocol === 'https:' ? 'wss' : 'ws';
-  useLabStore.getState().setSessionStatus('connecting');
+  useLabStore.getState().setSessionStatus("connecting");
   useLabStore.getState().setSessionError(null);
 
-  ws = new WebSocket(`${proto}://${location.host}/ws/client/${nodeId}?token=${token}`);
+  ws = new WebSocket(
+    `${import.meta.env.VITE_WS_URL}/ws/client/${nodeId}?token=${token}`,
+  );
 
   ws.onmessage = (event: MessageEvent) => {
     const msg = JSON.parse(event.data as string) as ServerMessage;
     const store = useLabStore.getState();
     switch (msg.type) {
-      case 'session_claimed':
-        store.setSessionStatus('claimed');
+      case "session_claimed":
+        store.setSessionStatus("claimed");
         break;
-      case 'experiment_data':
+      case "experiment_data":
         store.appendData(msg.payload);
         break;
-      case 'experiment_event':
-        if (msg.event === 'started') store.setExperimentStatus('running');
-        if (msg.event === 'stopped') store.setExperimentStatus('idle');
-        if (msg.event === 'error')   store.setExperimentStatus('idle');
+      case "experiment_event":
+        if (msg.event === "started") store.setExperimentStatus("running");
+        if (msg.event === "stopped") store.setExperimentStatus("idle");
+        if (msg.event === "error") store.setExperimentStatus("idle");
         break;
-      case 'node_disconnected':
-        store.setSessionStatus('disconnected');
-        store.setExperimentStatus('idle');
+      case "node_disconnected":
+        store.setSessionStatus("disconnected");
+        store.setExperimentStatus("idle");
         break;
-      case 'error':
-        store.setSessionStatus('error');
+      case "error":
+        store.setSessionStatus("error");
         store.setSessionError(msg.message);
         break;
     }
@@ -39,10 +40,10 @@ export function connect(nodeId: string, token: string): void {
 
   ws.onclose = () => {
     const store = useLabStore.getState();
-    if (store.sessionStatus !== 'error') {
-      store.setSessionStatus('disconnected');
+    if (store.sessionStatus !== "error") {
+      store.setSessionStatus("disconnected");
     }
-    store.setExperimentStatus('idle');
+    store.setExperimentStatus("idle");
   };
 }
 

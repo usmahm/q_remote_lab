@@ -19,7 +19,7 @@ export function VideoFeed({ nodeId }: Props) {
 
   return (
     <img
-      src={`/stream/${nodeId}?token=${token}`}
+      src={`${import.meta.env.VITE_API_URL}/stream/${nodeId}?token=${token}`}
       onError={() => setOffline(true)}
       className="w-full rounded-xl object-cover bg-slate-800"
       alt="Live camera feed"

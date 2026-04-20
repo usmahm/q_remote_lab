@@ -1,13 +1,40 @@
 @import "tailwindcss";
 
-*, *::before, *::after {
+/* *,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-}
+} */
 
 body {
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
   background: #0f172a;
   color: #e2e8f0;
+}
+
+/* @import "tailwindcss"; */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  * {
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+  }
+
+  /* html {
+    font-family: sans-serif;
+  } */
 }
