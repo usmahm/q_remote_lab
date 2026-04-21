@@ -6,6 +6,8 @@ Implements a PID controller that tracks a square-wave motor position reference.
 - All angles reported in degrees (more intuitive in the frontend plots)
 """
 
+import logging
+
 import asyncio
 import math
 import time
@@ -14,6 +16,12 @@ from typing import AsyncGenerator
 import config  # noqa: F401 — ensures sys.path is patched before any pal import
 from experiments.base import ExperimentPlugin
 from hardware.qube_servo3 import QubeServo3Driver
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+)
+logger = logging.getLogger(__name__)
 
 _RAD_TO_DEG = 180.0 / math.pi
 
@@ -91,6 +99,12 @@ class SquareWaveTracking(ExperimentPlugin):
             voltage    = kp * error + ki * integral + kd * derivative
             prev_error = error
 
+            logger.info(
+                "t=%.2fs ref=%.1f° meas=%.1f° err=%.1f° int=%.1f° der=%.1f° volt=%.2fV",
+                t, reference_rad * _RAD_TO_DEG, measured_rad * _RAD_TO_DEG,
+                error * _RAD_TO_DEG, integral * _RAD_TO_DEG, derivative * _RAD_TO_DEG,
+                voltage,
+            )
             await hardware.set_voltage(voltage)
 
             sample_count += 1
