@@ -1,12 +1,9 @@
 @import "tailwindcss";
 
-/* *,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-} */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.35; }
+}
 
 body {
   font-family:
@@ -17,8 +14,6 @@ body {
   color: #e2e8f0;
 }
 
-/* @import "tailwindcss"; */
-
 @layer base {
   *,
   *::before,
@@ -28,13 +23,7 @@ body {
 
   * {
     margin: 0;
-
     padding: 0;
-
     box-sizing: border-box;
   }
-
-  /* html {
-    font-family: sans-serif;
-  } */
 }

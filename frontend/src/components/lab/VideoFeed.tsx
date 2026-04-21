@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useAuthStore } from '../../store/authStore';
+import { Skeleton } from '../ui/Skeleton';
 
 interface Props {
   nodeId: string;
@@ -8,21 +9,26 @@ interface Props {
 export function VideoFeed({ nodeId }: Props) {
   const token = useAuthStore((s) => s.token);
   const [offline, setOffline] = useState(false);
+  const [loaded, setLoaded] = useState(false);
 
   if (offline) {
     return (
-      <div className="w-full aspect-video bg-slate-800 rounded-xl flex items-center justify-center text-slate-500 text-sm">
-        Video unavailable
+      <div className="w-full aspect-video rounded-xl bg-slate-800/60 border border-slate-700/50 flex flex-col items-center justify-center gap-2">
+        <span className="text-slate-500 text-xs tracking-widest uppercase">Video unavailable</span>
       </div>
     );
   }
 
   return (
-    <img
-      src={`${import.meta.env.VITE_API_URL}/stream/${nodeId}?token=${token}`}
-      onError={() => setOffline(true)}
-      className="w-full rounded-xl object-cover bg-slate-800"
-      alt="Live camera feed"
-    />
+    <div className="relative w-full aspect-video rounded-xl overflow-hidden bg-slate-900 border border-slate-700/50">
+      {!loaded && <Skeleton className="absolute inset-0 rounded-xl" />}
+      <img
+        src={`${import.meta.env.VITE_API_URL}/stream/${nodeId}?token=${token}`}
+        onLoad={() => setLoaded(true)}
+        onError={() => setOffline(true)}
+        className={`w-full h-full object-cover transition-opacity duration-300 ${loaded ? 'opacity-100' : 'opacity-0'}`}
+        alt="Live camera feed"
+      />
+    </div>
   );
 }
