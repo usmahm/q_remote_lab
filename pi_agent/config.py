@@ -9,6 +9,7 @@ load_dotenv()
 # Add Q_libraries/python/ to sys.path so that `pal`, `hal`, etc. are importable.
 # This must happen before any hardware module is imported.
 _Q_LIBS = Path(__file__).parent.parent / "Q_libraries" / "python"
+# _Q_LIBS = "/home/usmahm/Documents/Quanser/0_libraries/python"
 if str(_Q_LIBS) not in sys.path:
     sys.path.insert(0, str(_Q_LIBS))
 
