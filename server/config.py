@@ -7,7 +7,7 @@ class Settings(BaseSettings):
     jwt_secret: str
     jwt_algorithm: str = "HS256"
     jwt_expire_hours: int = 24
-    cors_origins: list[str] = ["http://localhost:5173"]
+    cors_origins: list[str] = ["http://localhost:5173", "https://qremotelab.vercel.app/"]
 
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
 
