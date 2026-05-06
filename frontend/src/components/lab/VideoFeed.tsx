@@ -17,12 +17,20 @@ export function VideoFeed({ nodeId }: Props) {
   // the stream open even after the <img> leaves the DOM, consuming
   // server and user resources (and preventing other viewers on the Pi side).
   useEffect(() => {
+    // Store the current reference in a variable
+    const currentImgRef = imgRef.current;
+    
+    if (currentImgRef) {
+      // Set the video stream URL
+      currentImgRef.src = `${import.meta.env.VITE_API_URL}/stream/${nodeId}?token=${token}`;
+    }
+
     return () => {
-      if (imgRef.current) {
-        imgRef.current.src = "";
+      if (currentImgRef) {
+        currentImgRef.src = "";
       }
     };
-  }, []);
+  }, [nodeId, token]);
 
   if (offline) {
     return (
