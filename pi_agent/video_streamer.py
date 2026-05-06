@@ -17,7 +17,7 @@ terminate automatically when the main process exits.
 
 import logging
 import threading
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import cv2
 
@@ -74,6 +74,6 @@ def start(port: int = 8080) -> None:
     """Start the capture loop and MJPEG HTTP server in daemon threads."""
     device = cfg.VIDEO_DEVICE
     threading.Thread(target=_capture_loop, args=(device,), daemon=True).start()
-    server = HTTPServer(("0.0.0.0", port), _MJPEGHandler)
+    server = ThreadingHTTPServer(("0.0.0.0", port), _MJPEGHandler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     logger.info("MJPEG stream on 0.0.0.0:%d (device /dev/video%d)", port, device)

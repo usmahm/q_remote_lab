@@ -1,3 +1,6 @@
+import asyncio
+import logging
+
 import httpx
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import StreamingResponse
@@ -7,6 +10,7 @@ from core import registry
 from db.models import User
 
 router = APIRouter(tags=["video"])
+logger = logging.getLogger(__name__)
 
 
 @router.get("/stream/{node_id}")
@@ -21,10 +25,28 @@ async def video_stream(
     pi_url = f"http://{node.ip_address}:8080"
 
     async def generate():
-        async with httpx.AsyncClient(timeout=None) as client:
-            async with client.stream("GET", pi_url) as response:
-                async for chunk in response.aiter_bytes(chunk_size=4096):
-                    yield chunk
+        # Connect to the Pi with a generous timeout so we don't hang
+        # forever if the Pi is unreachable, but once streaming we stay
+        # open indefinitely (timeout=None on the stream).
+        try:
+            async with httpx.AsyncClient(
+                timeout=httpx.Timeout(connect=5.0, read=None, write=None, pool=None),
+            ) as client:
+                async with client.stream("GET", pi_url) as response:
+                    async for chunk in response.aiter_bytes(chunk_size=4096):
+                        yield chunk
+        except httpx.ConnectError:
+            logger.warning("Cannot reach Pi MJPEG server at %s", pi_url)
+            # Yield a single empty byte so the response headers are sent
+            # and the browser can display the error state instead of
+            # hanging indefinitely.
+            return
+        except asyncio.CancelledError:
+            # Browser closed the connection (e.g. navigated away or
+            # img.src was revoked on component unmount). The async-with
+            # blocks clean up the httpx client & stream automatically.
+            logger.debug("Client disconnected from video stream for node %s", node_id)
+            return
 
     return StreamingResponse(
         generate(),

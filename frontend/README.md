@@ -6,15 +6,15 @@ The React web application that lets users discover connected lab nodes, claim ex
 
 ## Tech stack
 
-| Library | Version | Purpose |
-|---|---|---|
-| React | 19 | UI framework |
-| TypeScript | 5.9 | Type safety |
-| Vite | 8 | Dev server + production bundler |
-| Tailwind CSS | 4 | Utility-first styling |
-| Zustand | 5 | Client state management |
-| Recharts | 3 | Real-time data chart |
-| Axios | 1 | HTTP REST client |
+| Library      | Version | Purpose                         |
+| ------------ | ------- | ------------------------------- |
+| React        | 19      | UI framework                    |
+| TypeScript   | 5.9     | Type safety                     |
+| Vite         | 8       | Dev server + production bundler |
+| Tailwind CSS | 4       | Utility-first styling           |
+| Zustand      | 5       | Client state management         |
+| Recharts     | 3       | Real-time data chart            |
+| Axios        | 1       | HTTP REST client                |
 
 ---
 
@@ -77,10 +77,10 @@ cp .env.example .env
 
 Edit `.env`:
 
-| Variable | Example | Description |
-|---|---|---|
+| Variable       | Example                     | Description                                                                           |
+| -------------- | --------------------------- | ------------------------------------------------------------------------------------- |
 | `VITE_API_URL` | `http://192.168.0.186:8000` | Base URL for all REST requests and the video stream. Set to the lab server's address. |
-| `VITE_WS_URL` | `ws://192.168.0.186:8000` | Base URL for the WebSocket connection. Same host as above, `ws://` scheme. |
+| `VITE_WS_URL`  | `ws://192.168.0.186:8000`   | Base URL for the WebSocket connection. Same host as above, `ws://` scheme.            |
 
 Both variables point at the same server — only the scheme differs (`http` vs `ws`).
 
@@ -88,12 +88,12 @@ Both variables point at the same server — only the scheme differs (`http` vs `
 
 ## Running
 
-| Command | Description |
-|---|---|
-| `npm run dev` | Start Vite dev server on `http://localhost:5173` |
-| `npm run build` | TypeScript check + production build → `dist/` |
-| `npm run preview` | Serve the production build locally |
-| `npm run lint` | Run ESLint |
+| Command           | Description                                      |
+| ----------------- | ------------------------------------------------ |
+| `npm run dev`     | Start Vite dev server on `http://localhost:5173` |
+| `npm run build`   | TypeScript check + production build → `dist/`    |
+| `npm run preview` | Serve the production build locally               |
+| `npm run lint`    | Run ESLint                                       |
 
 ---
 
@@ -110,6 +110,7 @@ Two Zustand stores:
 **`authStore`** — persisted to `localStorage` under the key `q-remote-lab-auth`. Survives page refresh. Holds `token` and `userName`. Calling `logout()` clears both.
 
 **`labStore`** — ephemeral (never persisted). Holds:
+
 - `nodes` — list of connected nodes, polled every 5 s by `Sidebar`
 - `selectedNodeId`, `sessionStatus` (`disconnected | connecting | claimed | error`), `sessionError`
 - `experiments`, `selectedExperiment`
@@ -139,7 +140,7 @@ The token is passed as a query parameter rather than a header because the browse
 
 ---
 
-<details>
+<!-- <details>
 <summary><strong>Component reference</strong></summary>
 
 | Component | File | Description |
@@ -157,4 +158,4 @@ The token is passed as a query parameter rather than a header because the browse
 | `Skeleton` | `src/components/ui/Skeleton.tsx` | Animated `animate-pulse` shimmer placeholder. Accepts `className` for sizing. |
 | `StatusDot` | `src/components/ui/StatusDot.tsx` | 8px dot. Pulsing green for `idle`, solid amber for `in_use`. |
 
-</details>
+</details> -->
