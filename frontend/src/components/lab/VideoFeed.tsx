@@ -16,6 +16,7 @@ export function VideoFeed({ nodeId }: Props) {
   // persistent MJPEG HTTP connection. Without this the browser keeps
   // the stream open even after the <img> leaves the DOM, consuming
   // server and user resources (and preventing other viewers on the Pi side).
+
   useEffect(() => {
     // Store the current reference in a variable
     const currentImgRef = imgRef.current;
