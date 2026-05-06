@@ -74,22 +74,54 @@ to the browser's network layer that the resource should be cancelled.
 
 ### Fix — Part A: Frontend (`VideoFeed.tsx`)
 
-Added a `useRef<HTMLImageElement>` and a `useEffect` cleanup that explicitly
-sets `img.src = ''` when the component unmounts. Setting `src` to an empty
-string **forces the browser to abort the resource fetch**, which tears down
-the HTTP connection immediately.
+The first attempt used `imgRef.current` inside the cleanup closure with an empty
+dependency array `[]`. This **did not work** because `imgRef.current` was `null`
+by the time React invoked the cleanup — the ref had already been detached.
+
+**Working approach:** Capture the DOM element in a local variable at effect
+*setup* time, then use that captured reference in the cleanup. This guarantees
+the cleanup always holds a live reference to the element.
 
 ```tsx
 const imgRef = useRef<HTMLImageElement>(null);
 
 useEffect(() => {
-  return () => {
-    if (imgRef.current) {
-      imgRef.current.src = ""; // kills the persistent stream connection
+    // Capture the DOM element NOW, while it's guaranteed to exist.
+    const currentImgRef = imgRef.current;
+
+    if (currentImgRef) {
+        // Set src imperatively so the browser starts streaming.
+        currentImgRef.src = `${VITE_API_URL}/stream/${nodeId}?token=${token}`;
     }
-  };
+
+    return () => {
+        if (currentImgRef) {
+            // Uses the captured reference — never null in cleanup.
+            currentImgRef.src = "";
+        }
+    };
+}, [nodeId, token]);
+```
+
+**Why the old approach failed:**
+```tsx
+// BROKEN — reads ref at cleanup time, when it's already null.
+useEffect(() => {
+    return () => {
+        if (imgRef.current) {   // ❌ null — no-op
+            imgRef.current.src = "";
+        }
+    };
 }, []);
 ```
+
+Key differences from the broken approach:
+
+| Aspect | Old (broken) | New (working) |
+|---|---|---|
+| Ref read timing | At cleanup time | At effect setup time (captured in local var) |
+| Deps array | `[]` — cleanup only on unmount | `[nodeId, token]` — cleanup on dep change AND unmount |
+| Src setting | JSX attribute only | Imperative in effect body |
 
 ### Fix — Part B: Server (`video_proxy.py`)
 
@@ -124,12 +156,13 @@ async def generate():
 
 ```
 User clicks Release
-  → labSocket.disconnect()         (WebSocket closed)
-  → setSelectedNodeId(null)        (state → re-render)
+  → labSocket.disconnect()          (WebSocket closed)
+  → setSelectedNodeId(null)         (state → re-render)
   → VideoFeed unmounts
   → useEffect cleanup fires
-  → imgRef.current.src = ''        (browser aborts HTTP connection)
+  → currentImgRef.src = ''          (captured DOM ref — always valid)
+  → Browser aborts HTTP connection to proxy
   → Server proxy detects disconnect
-  → httpx stream to Pi is closed   (Pi handler thread exits cleanly)
+  → httpx stream to Pi is closed    (Pi handler thread exits cleanly)
   → All resources released ✓
 ```
